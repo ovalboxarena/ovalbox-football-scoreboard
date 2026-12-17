@@ -1,19 +1,16 @@
-# Ovalbox Football Scoreboard – Matchday Design
+# Ovalbox Football Scoreboard – Team Event Update
 
-## Included updates
-- 16:9 matchday broadcast layout inspired by the supplied reference.
-- Ovalbox logo centred at the top.
-- Editable title banner: Practice Match, League Match, KnockOuts, Quarter Finals, Semi Finals, Finals, Full Time, Half Time, Hydration Break.
-- Home and away team names/logos with a central raised red score plaque.
-- Larger match timer.
-- Operator event controls for GOAL, SUBSTITUTE, RED CARD and YELLOW CARD, with player name.
-- Latest three player events appear beneath the timer; latest five remain in the admin event list.
-- Existing Firebase login, team logo uploads, score controls and timer controls retained.
+This update builds on the existing Matchday design.
 
-## Deploy
-Upload/replace the contents of this archive in the root of the GitHub repository connected to the existing Cloudflare deployment. Keep the files at the repository root. Commit the changes and wait for Cloudflare to deploy.
+## Changes
+- Added a Home/Away team selector when adding a match event.
+- Events are now displayed in separate lanes below the corresponding team side, beside the timer area.
+- Home and away team names wrap instead of being clipped behind the central score plaque.
+- Team crests are enlarged by approximately 50% and positioned closer to the outside edges of their white panels.
+- Title banner is narrowed to 70% of the display width and title typography is enlarged.
+- Match timer area is shifted slightly downward.
 
-Do not change the Firebase project or database rules. Existing public display URL remains `/display.html`; admin remains `/admin.html`.
+## Deployment
+Replace the existing application files in the GitHub repository with the files in this package, keeping the files in the repository root. Commit to the production branch and wait for Cloudflare deployment.
 
-## OBS
-Browser Source dimensions: 1920 × 1080.
+Firebase project and database rules remain unchanged. Existing OBS display URL remains `/display.html`.
