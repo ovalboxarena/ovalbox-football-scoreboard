@@ -1,34 +1,56 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ovalbox Arena | Football Scoreboard</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ovalbox Arena | Football Scoreboard</title>
 <style>
-:root{color-scheme:dark;--red:#ed102b;--red2:#a9001d;--white:#f7f7f7;--ink:#090a0d;--gold:#f4d34f}
-*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#050506;color:var(--white);font-family:Inter,Montserrat,Arial,sans-serif;font-variant-numeric:tabular-nums}
-.screen{width:100vw;height:100vh;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 110%,#333 0,#151515 27%,#08090b 66%,#030304 100%);isolation:isolate}
-.screen:before{content:"";position:absolute;inset:0;z-index:-2;background:repeating-linear-gradient(145deg,transparent 0 12%,rgba(255,255,255,.018) 12.1% 12.5%,transparent 12.6% 25%),radial-gradient(ellipse at 50% 90%,rgba(255,255,255,.11),transparent 48%)}
-.screen:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(130deg,transparent 0 7%,rgba(255,255,255,.92) 7.1% 9.1%,transparent 9.2% 12%,rgba(237,16,43,.96) 12.1% 15%,transparent 15.1%),linear-gradient(310deg,transparent 0 7%,rgba(255,255,255,.9) 7.1% 9%,transparent 9.1% 12%,rgba(237,16,43,.96) 12.1% 15%,transparent 15.1%),radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.6) 100%)}
-.board{width:100%;height:100%;padding:2.2vh 4vw 2.5vh;display:grid;grid-template-rows:12% 18% 37% 19% 14%;gap:0;align-items:center}
-.brand{display:flex;align-items:center;justify-content:center;min-height:0}.brand img{height:92%;max-width:18vw;max-height:105px;object-fit:contain;filter:drop-shadow(0 5px 12px rgba(255,255,255,.18))}
-.title-wrap{display:flex;align-items:center;justify-content:center;min-height:0}.title-banner{width:86%;height:76%;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 3vw;background:linear-gradient(180deg,#ff3046 0%,#e50927 46%,#a9001d 100%);clip-path:polygon(5% 0,100% 0,95% 100%,0 100%);border-top:2px solid rgba(255,255,255,.72);border-bottom:5px solid #65000f;box-shadow:0 14px 25px rgba(0,0,0,.65);font-size:clamp(30px,4.2vw,76px);font-weight:1000;font-style:italic;letter-spacing:.055em;text-transform:uppercase;text-shadow:0 3px 0 rgba(0,0,0,.24),0 7px 18px rgba(0,0,0,.4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.match-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.72fr) minmax(0,1fr);align-items:center;gap:1.2vw;min-height:0}
-.team-card{height:64%;min-height:120px;display:flex;align-items:center;gap:clamp(12px,2vw,34px);padding:1vh 2vw;background:linear-gradient(180deg,#fff 0%,#e8e8e8 100%);color:#090a0d;box-shadow:0 12px 0 rgba(0,0,0,.38),0 22px 30px rgba(0,0,0,.48),inset 0 2px 0 #fff;border-top:3px solid rgba(255,255,255,.9);border-bottom:4px solid #888;min-width:0}
-.team-card.home{clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);padding-left:3vw}.team-card.away{clip-path:polygon(0 0,94% 0,100% 100%,6% 100%);justify-content:flex-end;padding-right:3vw;text-align:right}
-.team-logo{width:clamp(76px,9vw,150px);height:clamp(76px,9vw,150px);object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 5px 5px rgba(0,0,0,.35))}.team-name{font-size:clamp(24px,3vw,55px);font-weight:1000;line-height:1.03;letter-spacing:.015em;text-transform:uppercase;overflow-wrap:anywhere;text-shadow:0 1px 0 #fff;max-width:100%}
-.score-plaque{height:78%;min-height:155px;display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,35px);padding:1vh 1.6vw;background:linear-gradient(180deg,#ff243b 0%,#e40024 48%,#a5001c 100%);border:2px solid rgba(255,255,255,.7);border-bottom:7px solid #65000f;box-shadow:0 0 0 5px rgba(0,0,0,.38),0 18px 28px rgba(0,0,0,.62),inset 0 3px 0 rgba(255,255,255,.32),inset 0 -9px 14px rgba(0,0,0,.2);transform:perspective(900px) rotateX(3deg) skewX(-3deg)}
-.score{font-size:clamp(90px,10vw,180px);font-weight:1000;line-height:.9;letter-spacing:-.04em;text-shadow:0 4px 0 rgba(90,0,12,.42),0 9px 15px rgba(0,0,0,.24)}.score-separator{font-size:clamp(48px,5vw,88px);font-weight:900;opacity:.95;text-shadow:0 3px 0 rgba(90,0,12,.4)}
-.timer-area{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2vh;min-height:0}.timer-label{font-size:clamp(15px,1.55vw,28px);font-weight:900;letter-spacing:.32em;color:#f1f1f1;text-shadow:0 3px 7px #000}.timer{font-size:clamp(76px,7.2vw,132px);line-height:.95;font-weight:1000;letter-spacing:.045em;color:#fff;text-shadow:0 4px 0 #777,0 10px 20px rgba(0,0,0,.8),0 0 22px rgba(255,255,255,.16)}
-.status{margin-top:.5vh;padding:.4vh 1.7vw;background:linear-gradient(180deg,#fff,#d9d9d9);color:#111;font-size:clamp(13px,1.2vw,22px);font-weight:1000;letter-spacing:.2em;box-shadow:0 4px 0 #777,0 8px 14px rgba(0,0,0,.5);text-transform:uppercase}
-.events{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2vw,36px);min-height:0;overflow:hidden}.event-chip{display:flex;align-items:center;justify-content:center;gap:12px;min-width:0;max-width:32%;padding:1.1vh 1.5vw;background:linear-gradient(180deg,#202126,#08090b);border:1px solid rgba(255,255,255,.34);border-bottom:4px solid #333;box-shadow:0 8px 16px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.15);font-size:clamp(17px,1.65vw,30px);font-weight:950;letter-spacing:.025em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.event-symbol{font-size:1.15em;flex:0 0 auto}.event-chip.goal{border-bottom-color:#f0cf40}.event-chip.substitute{border-bottom-color:#dce7f4}.event-chip.red{border-bottom-color:#ed102b}.event-chip.yellow{border-bottom-color:#f5d43b}.empty-event{color:#aaa;font-size:clamp(12px,1vw,18px);letter-spacing:.24em;font-weight:800}
-@media(max-aspect-ratio:4/3){.board{padding:1vh 2vw;grid-template-rows:10% 16% 36% 22% 16%}.team-card{min-height:75px}.team-name{font-size:clamp(18px,3vw,34px)}.team-logo{width:clamp(52px,8vw,90px);height:clamp(52px,8vw,90px)}.score-plaque{min-height:100px}.score{font-size:clamp(58px,10vw,110px)}.timer{font-size:clamp(60px,10vw,110px)}.event-chip{font-size:clamp(12px,1.7vw,20px)}}
-@media(max-width:760px){.board{padding:1vh 2vw;grid-template-rows:9% 15% 36% 22% 18%}.brand img{max-width:30vw}.title-banner{width:94%;font-size:clamp(20px,4vw,32px)}.match-row{grid-template-columns:minmax(0,1fr) minmax(110px,.8fr) minmax(0,1fr);gap:5px}.team-card{height:55%;min-height:60px;padding:5px;gap:5px}.team-logo{width:42px;height:42px}.team-name{font-size:clamp(11px,2.5vw,18px)}.score-plaque{height:70%;min-height:65px;gap:6px;padding:5px}.score{font-size:clamp(38px,9vw,65px)}.score-separator{font-size:24px}.timer{font-size:clamp(42px,10vw,70px)}.timer-label{font-size:11px}.status{font-size:10px}.events{gap:5px}.event-chip{max-width:33%;padding:5px;font-size:clamp(9px,1.8vw,13px);gap:4px}.event-symbol{font-size:1em}}
-</style></head>
-<body><main class="screen"><section class="board">
-<div class="brand"><img src="/ovalbox-logo.png" alt="Ovalbox Arena"></div>
-<div class="title-wrap"><div id="matchTitle" class="title-banner">PRACTICE MATCH</div></div>
-<div class="match-row">
-<div class="team-card home"><img id="homeLogo" class="team-logo" src="/ovalbox-logo.png" alt="Home team logo"><div id="homeName" class="team-name">HOME</div></div>
-<div class="score-plaque"><div id="homeScore" class="score">0</div><div class="score-separator">–</div><div id="awayScore" class="score">0</div></div>
-<div class="team-card away"><div id="awayName" class="team-name">AWAY</div><img id="awayLogo" class="team-logo" src="/ovalbox-logo.png" alt="Away team logo"></div>
-</div>
-<div class="timer-area"><div class="timer-label">MATCH TIME</div><div id="timer" class="timer">00:00</div><div id="status" class="status">READY</div></div>
-<div id="events" class="events"><div class="empty-event">MATCH EVENTS WILL APPEAR HERE</div></div>
-</section></main><script type="module" src="/display.js"></script></body></html>
+:root{color-scheme:dark;--red:#ed102b;--red-dark:#850016;--white:#fff;--black:#050506}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#030304;color:#fff;font-family:Impact,"Arial Narrow",Montserrat,Arial,sans-serif;font-variant-numeric:tabular-nums}
+.screen{width:100vw;height:100vh;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 100%,#303033 0%,#171719 26%,#09090b 61%,#020203 100%)}
+/* stadium texture, vignette and the reference's diagonal red/white corner slashes */
+.screen:before{content:"";position:absolute;inset:0;z-index:-2;background:repeating-linear-gradient(145deg,transparent 0 10%,rgba(255,255,255,.018) 10.1% 10.35%,transparent 10.5% 20%),radial-gradient(ellipse at 50% 105%,rgba(255,255,255,.16),transparent 48%),linear-gradient(180deg,rgba(0,0,0,.28),transparent 35%,rgba(0,0,0,.28))}
+.screen:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(128deg,transparent 0 5.8%,#fff 5.9% 7.5%,transparent 7.6% 9.1%,#ed102b 9.2% 12.2%,transparent 12.3%),linear-gradient(308deg,transparent 0 5.8%,#fff 5.9% 7.5%,transparent 7.6% 9.1%,#ed102b 9.2% 12.2%,transparent 12.3%),radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.58) 100%)}
+.board{width:100%;height:100%;padding:1.6vh 4.2vw 1.7vh;display:grid;grid-template-rows:16% 22% 29% 20% 13%;align-items:center;position:relative}
+.brand{height:100%;display:flex;align-items:center;justify-content:center;min-height:0}
+.brand img{height:94%;max-height:150px;max-width:22vw;object-fit:contain;filter:drop-shadow(0 5px 10px rgba(255,255,255,.24))}
+.title-wrap{height:100%;display:flex;align-items:center;justify-content:center;min-height:0}
+.title-banner{position:relative;width:91%;height:88%;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 3vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#fff;background:linear-gradient(105deg,#a90019 0%,#f20b28 19%,#d60020 58%,#7d0015 100%);clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);border-top:3px solid rgba(255,255,255,.88);border-bottom:9px solid #51000d;box-shadow:0 16px 0 rgba(0,0,0,.35),0 25px 35px rgba(0,0,0,.7),inset 0 3px 0 rgba(255,255,255,.38),inset 0 -14px 20px rgba(0,0,0,.36);font-family:Impact,"Arial Black",Montserrat,Arial,sans-serif;font-size:clamp(54px,6.3vw,116px);font-weight:1000;font-style:italic;line-height:.92;letter-spacing:.025em;text-transform:uppercase;text-shadow:0 3px 0 #62000f,0 7px 0 rgba(0,0,0,.25),0 12px 18px rgba(0,0,0,.55)}
+.title-banner:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 24%,rgba(0,0,0,.06) 55%,rgba(0,0,0,.3));mix-blend-mode:screen;opacity:.65}
+.title-banner span{position:relative;z-index:1;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.match-row{height:100%;width:100%;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:0}
+.team-card{height:57%;min-height:104px;width:100%;display:flex;align-items:center;gap:clamp(12px,1.5vw,30px);padding:1vh 2.5vw;background:linear-gradient(180deg,#fff 0%,#f0f0f0 62%,#d7d7d7 100%);color:#09090b;border-top:4px solid #fff;border-bottom:7px solid #858585;box-shadow:0 13px 0 rgba(0,0,0,.42),0 22px 30px rgba(0,0,0,.55),inset 0 2px 0 #fff;position:relative;z-index:1}
+.team-card.home{clip-path:polygon(5% 0,100% 0,95% 100%,0 100%);padding-left:4vw;padding-right:18%}
+.team-card.away{clip-path:polygon(0 0,95% 0,100% 100%,5% 100%);justify-content:flex-end;text-align:right;padding-left:18%;padding-right:4vw}
+.team-logo{width:clamp(76px,8.8vw,150px);height:clamp(76px,8.8vw,150px);object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 5px 5px rgba(0,0,0,.42))}
+.team-name{min-width:0;max-width:100%;font-family:Impact,"Arial Narrow",Montserrat,Arial,sans-serif;font-size:clamp(30px,3.55vw,66px);font-weight:1000;line-height:.98;letter-spacing:.015em;text-transform:uppercase;color:#08090b;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;text-shadow:0 1px 0 #fff}
+.score-plaque{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%) perspective(1100px) rotateX(5deg) skewX(-5deg);width:36%;height:82%;min-height:140px;display:flex;align-items:center;justify-content:center;gap:clamp(20px,3.2vw,62px);padding:1vh 2vw;background:linear-gradient(180deg,#ff3349 0%,#f0092b 24%,#d00022 68%,#850015 100%);border:3px solid rgba(255,255,255,.88);border-bottom:10px solid #5b0010;box-shadow:0 0 0 5px rgba(0,0,0,.46),0 18px 0 rgba(0,0,0,.38),0 28px 35px rgba(0,0,0,.72),inset 0 4px 0 rgba(255,255,255,.42),inset 0 -13px 18px rgba(0,0,0,.32)}
+.score-plaque:before{content:"";position:absolute;inset:7px;border:1px solid rgba(255,255,255,.22);pointer-events:none}
+.score{position:relative;z-index:1;font-family:Impact,"Arial Black",Montserrat,Arial,sans-serif;font-size:clamp(100px,10.2vw,190px);font-weight:1000;line-height:.84;letter-spacing:-.025em;color:#fff;text-shadow:0 3px 0 #7c0015,0 8px 0 rgba(0,0,0,.2),0 12px 18px rgba(0,0,0,.35)}
+.score-separator{position:relative;z-index:1;font-family:Arial,sans-serif;font-size:clamp(52px,5.3vw,98px);font-weight:1000;color:#fff;text-shadow:0 3px 0 #790015,0 8px 12px rgba(0,0,0,.35)}
+.timer-area{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2vh;min-height:0}
+.timer-label{font-family:Montserrat,Arial,sans-serif;font-size:clamp(18px,1.8vw,34px);font-weight:950;letter-spacing:.34em;color:#f5f5f5;text-shadow:0 3px 8px #000}
+.timer{font-family:Impact,"Arial Black",Montserrat,Arial,sans-serif;font-size:clamp(104px,9.3vw,172px);line-height:.9;font-weight:1000;letter-spacing:.035em;color:#fff;text-shadow:0 4px 0 #777,0 11px 22px rgba(0,0,0,.85),0 0 24px rgba(255,255,255,.2)}
+.status{margin-top:.3vh;padding:.35vh 1.8vw;background:linear-gradient(180deg,#fff,#d6d6d6);color:#111;font-family:Montserrat,Arial,sans-serif;font-size:clamp(13px,1.15vw,22px);font-weight:1000;letter-spacing:.22em;box-shadow:0 4px 0 #777,0 8px 14px rgba(0,0,0,.55);text-transform:uppercase}
+.events{height:100%;display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.8vw,34px);min-height:0;overflow:hidden;padding:0 2vw}
+.event-chip{display:flex;align-items:center;justify-content:center;gap:12px;min-width:0;max-width:32%;padding:1vh 1.5vw;background:linear-gradient(180deg,#252529,#080809);border:1px solid rgba(255,255,255,.42);border-bottom:5px solid #ed102b;box-shadow:0 9px 18px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.17);font-family:Montserrat,Arial,sans-serif;font-size:clamp(18px,1.8vw,34px);font-weight:950;letter-spacing:.025em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.event-symbol{font-size:1.15em;flex:0 0 auto}.event-chip.goal{border-bottom-color:#e6c83f}.event-chip.substitute{border-bottom-color:#fff}.event-chip.red{border-bottom-color:#ed102b}.event-chip.yellow{border-bottom-color:#f5d43b}.empty-event{color:#bbb;font:800 clamp(13px,1vw,19px) Montserrat,Arial,sans-serif;letter-spacing:.24em}
+@media(max-aspect-ratio:4/3){.board{padding:1vh 2vw;grid-template-rows:13% 20% 27% 22% 18%}.team-card{min-height:72px}.team-name{font-size:clamp(20px,3vw,38px)}.team-logo{width:clamp(50px,7vw,92px);height:clamp(50px,7vw,92px)}.score-plaque{min-height:100px}.score{font-size:clamp(62px,9vw,112px)}.timer{font-size:clamp(70px,10vw,120px)}}
+@media(max-width:760px){.board{padding:1vh 2vw;grid-template-rows:13% 19% 27% 23% 18%}.brand img{max-width:30vw}.title-banner{width:95%;font-size:clamp(25px,5vw,42px)}.team-card{min-height:58px;padding:4px;gap:5px}.team-card.home{padding-left:3vw;padding-right:18%}.team-card.away{padding-left:18%;padding-right:3vw}.team-logo{width:40px;height:40px}.team-name{font-size:clamp(12px,2.7vw,20px)}.score-plaque{width:38%;height:78%;min-height:68px;gap:7px;padding:4px}.score{font-size:clamp(40px,9vw,68px)}.score-separator{font-size:26px}.timer{font-size:clamp(48px,11vw,78px)}.timer-label{font-size:12px}.status{font-size:10px}.events{gap:5px}.event-chip{max-width:33%;padding:5px;font-size:clamp(9px,1.8vw,14px);gap:4px}}
+</style>
+</head>
+<body>
+<main class="screen"><section class="board">
+  <div class="brand"><img src="/ovalbox-logo.png" alt="Ovalbox Arena"></div>
+  <div class="title-wrap"><div id="matchTitle" class="title-banner"><span>PRACTICE MATCH</span></div></div>
+  <div class="match-row">
+    <div class="team-card home"><img id="homeLogo" class="team-logo" src="/ovalbox-logo.png" alt="Home team logo"><div id="homeName" class="team-name">HOME</div></div>
+    <div class="team-card away"><div id="awayName" class="team-name">AWAY</div><img id="awayLogo" class="team-logo" src="/ovalbox-logo.png" alt="Away team logo"></div>
+    <div class="score-plaque"><div id="homeScore" class="score">0</div><div class="score-separator">–</div><div id="awayScore" class="score">0</div></div>
+  </div>
+  <div class="timer-area"><div class="timer-label">MATCH TIME</div><div id="timer" class="timer">00:00</div><div id="status" class="status">READY</div></div>
+  <div id="events" class="events"><div class="empty-event">MATCH EVENTS WILL APPEAR HERE</div></div>
+</section></main>
+<script type="module" src="/display.js"></script>
+</body></html>
