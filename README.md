@@ -1,16 +1,13 @@
-# Ovalbox Football Scoreboard – Team Event Update
-
-This update builds on the existing Matchday design.
+# Ovalbox Football Scoreboard – Team Logo Layout Update
 
 ## Changes
-- Added a Home/Away team selector when adding a match event.
-- Events are now displayed in separate lanes below the corresponding team side, beside the timer area.
-- Home and away team names wrap instead of being clipped behind the central score plaque.
-- Team crests are enlarged by approximately 50% and positioned closer to the outside edges of their white panels.
-- Title banner is narrowed to 70% of the display width and title typography is enlarged.
-- Match timer area is shifted slightly downward.
+1. Removed the home and away logos from the white team-name bars.
+2. Moved each team's logo to either side of the match-title banner.
+3. Home team name is left-aligned; away team name is right-aligned.
+4. White team-name bars now use the available panel space, with inner padding to keep text clear of the central score plaque.
+5. Match event lanes are shifted downward by approximately 2.2vh to create more separation from the timer.
 
 ## Deployment
-Replace the existing application files in the GitHub repository with the files in this package, keeping the files in the repository root. Commit to the production branch and wait for Cloudflare deployment.
+Replace the existing application files in the GitHub repository with the files in this package, keeping all files in the repository root. Commit to the production branch and wait for Cloudflare deployment.
 
-Firebase project and database rules remain unchanged. Existing OBS display URL remains `/display.html`.
+Firebase project, authentication, database rules, and event data structure are unchanged. Existing OBS URL remains `/display.html`.
